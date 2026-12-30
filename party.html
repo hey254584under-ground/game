@@ -325,6 +325,7 @@
     .seal{color:#ffffff}
     .stat,.stat small,#log li{color:#21332b}
     .stat small{color:#43564c}
+    #toast{background:#21332b;color:#f7f2e3}
     .portal-fold-toggle{width:100%;font:inherit;font-weight:900;font-size:13.5px;cursor:pointer;
       border:0;border-radius:999px;padding:10px 16px;margin:0 0 10px;color:#21332b;background:#f0ead8}
     .portal-fold-body.portal-folded{display:none}
@@ -3093,12 +3094,30 @@
       if(visible) setBig(false);
     }).observe(lobby, {attributes: true, attributeFilter: ["class", "hidden"]});
   }
+  var overlayTitle = document.getElementById("overlayTitle");
+  if(overlayTitle && window.MutationObserver){
+    new MutationObserver(function(){
+      var t = overlayTitle.textContent || "";
+      if(t.indexOf("終了") >= 0 || t.indexOf("結果") >= 0 || t.indexOf("優勝") >= 0 || t.indexOf("待っています") >= 0){
+        setTimeout(function(){ setBig(false); }, 1500);
+      }
+    }).observe(overlayTitle, {childList: true, characterData: true, subtree: true});
+  }
+  var resultBanner = document.querySelector(".result-banner");
+  if(resultBanner && window.MutationObserver){
+    new MutationObserver(function(){
+      if(resultBanner.textContent.trim()) setTimeout(function(){ setBig(false); }, 1500);
+    }).observe(resultBanner, {childList: true, characterData: true, subtree: true});
+  }
   var statusText = document.getElementById("statusText");
   if(statusText && window.MutationObserver){
     var bigDone = false;
     new MutationObserver(function(){
       var t = statusText.textContent || "";
-      if(!bigDone && (t.indexOf("番です") >= 0)){
+      if(t.indexOf("勝ち") >= 0 || t.indexOf("引き分け") >= 0 || t.indexOf("対局終了") >= 0){
+        bigDone = false;
+        setTimeout(function(){ setBig(false); }, 1200);
+      } else if(!bigDone && (t.indexOf("番です") >= 0)){
         bigDone = true;
         setBig(true);
         foldAll();
