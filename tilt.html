@@ -156,6 +156,7 @@
     .stat small{color:#43564c}
     #toast{background:#21332b;color:#f7f2e3}
     .actions button:disabled{color:rgba(247,242,227,.7);opacity:.6}
+    select,.pad button,#reset{background:#fffdf4;color:#21332b}
     .portal-fold-toggle{width:100%;font:inherit;font-weight:900;font-size:13.5px;cursor:pointer;
       border:0;border-radius:999px;padding:10px 16px;margin:0 0 10px;color:#21332b;background:#f0ead8}
     .portal-fold-body.portal-folded{display:none}
@@ -293,6 +294,7 @@
       .choice p:not(:has(button,input,select)){display:none}
       .choice input,.choice select{padding:10px 14px}
       .choice button{padding:11px 18px}
+      #toast{bottom:auto;top:calc(54px + env(safe-area-inset-top, 0px))}
       .portal-panel{width:min(284px,calc(100vw - 16px))}
       /* 遊びやすさ優先のスマホ構成 */
       .status-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -1058,7 +1060,10 @@
   // ゲーム開始で自動的に大画面、ロビーに戻ると自動的に通常サイズ
   function autoBig(id){
     var b = document.getElementById(id);
-    if(b) b.addEventListener("click", function(){ setTimeout(function(){ setBig(true); }, 450); });
+    if(b) b.addEventListener("click", function(){
+      if(window.innerWidth <= 640 && location.pathname.indexOf("paint") >= 0) return;
+      setTimeout(function(){ setBig(true); }, 450);
+    });
   }
   function autoSmall(id){
     var b = document.getElementById(id);
