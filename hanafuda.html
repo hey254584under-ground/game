@@ -326,8 +326,90 @@
         .status-dot.trying { animation: none; }
       }
     </style>
-  </head>
+  <style id="portal-theme">
+    /* ===== ポータル共通テーマ（index.html と統一） ===== */
+    :root{
+      --portal-bg:#0c1f1a; --portal-bg2:#123129; --portal-ink:#f7f2e3;
+      --portal-muted:rgba(247,242,227,.72); --portal-amber:#ffb02e;
+      --game-accent:#d93a5e; --game-accent2:#a81f42;
+      --bg:transparent; --surface:#fffdf4; --surface-2:#f0ead8;
+      --ink:#21332b; --ink-soft:#5c6b62; --line:#e3dbc4;
+      --accent:#d93a5e; --accent-ink:#ffffff;
+      --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.38);
+      --palette-bg:rgba(255,253,244,.93); --palette-border:rgba(33,51,43,.14);
+      --palette-fg:#21332b; --palette-dim:#6b7a70;
+      --card-bg:#fffdf4; --card-fg:#21332b; --card-dim:#5c6b62;
+      --input-border:rgba(33,51,43,.22);
+    }
+    body{
+      background:
+        radial-gradient(900px 520px at 85% -10%,rgba(255,176,46,.20),transparent 60%),
+        radial-gradient(800px 560px at -10% 20%,rgba(47,191,143,.18),transparent 60%),
+        linear-gradient(180deg,var(--portal-bg2),var(--portal-bg) 55%) !important;
+      color:var(--portal-ink);
+      font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+    }
+    ::selection{background:var(--portal-amber);color:#2b1608}
+    :focus-visible{outline:3px solid var(--portal-amber);outline-offset:3px}
+
+    /* ポータル共通ナビ */
+    .portal-nav{position:sticky;top:0;z-index:30;backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);
+      background:rgba(12,31,26,.78);border-bottom:1px solid rgba(247,242,227,.14)}
+    .portal-nav-in{width:min(1160px,100% - 32px);margin:0 auto;display:flex;align-items:center;gap:16px;padding:11px 0}
+    .portal-logo{display:flex;align-items:center;gap:10px;font-weight:900;letter-spacing:.04em;
+      color:var(--portal-ink);text-decoration:none;font-size:15px;white-space:nowrap}
+    .portal-mark{width:34px;height:34px;border-radius:11px;display:grid;place-items:center;flex:none;
+      background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));
+      box-shadow:0 8px 20px rgba(0,0,0,.35)}
+    .portal-mark svg{width:20px;height:20px}
+    .portal-game{font-size:12.5px;font-weight:800;color:var(--portal-muted);
+      border:1px solid rgba(247,242,227,.18);border-radius:999px;padding:4px 12px;white-space:nowrap}
+    .portal-back{margin-left:auto;font-size:13.5px;font-weight:900;color:#2b1608;text-decoration:none;
+      background:linear-gradient(135deg,var(--portal-amber),#ff6b4a);border-radius:999px;padding:9px 18px;
+      box-shadow:0 8px 22px rgba(255,107,74,.32);transition:transform .15s;white-space:nowrap}
+    .portal-back:hover{transform:translateY(-1px)}
+    @media(max-width:560px){.portal-game{display:none}.portal-logo{font-size:14px}}
+    
+
+    /* 見出し・カード・ボタン・入力の統一 */
+    header.top h1, body > header h1{
+      font-family:inherit;font-weight:900;letter-spacing:.01em;color:var(--portal-ink)}
+    header.top p, body > header .lead{color:var(--portal-muted)}
+    .seal{background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));
+      border-radius:999px;padding:6px 14px;transform:none}
+    .card{background:#fffdf4;color:#21332b;border:0;border-radius:22px;
+      box-shadow:0 18px 44px rgba(0,0,0,.30)}
+    .btn{border-radius:999px;transition:transform .15s,box-shadow .15s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary, .primary{background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));
+      border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+    button.sub{background:linear-gradient(135deg,#2fbf8f,#12705f);box-shadow:0 4px 0 #0c4a3e}
+    
+    input,select,textarea{border-radius:14px}
+    input:focus,select:focus,textarea:focus{outline:3px solid rgba(255,176,46,.65);outline-offset:1px}
+
+    /* お絵描き画面の統一 */
+    #palette{border-radius:22px;border:1px solid var(--palette-border);
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      box-shadow:0 18px 44px rgba(0,0,0,.28)}
+    .qr-card{border-radius:24px}
+    #copyBtn,#joinBtn{background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));
+      color:#fff;border-radius:999px;font-weight:900}
+    @media(prefers-reduced-motion:reduce){
+      .portal-back,.btn{transition:none}
+    }
+</style>
+<meta name="theme-color" content="#0c1f1a">
+</head>
   <body>
+  <nav class="portal-nav" aria-label="ポータル">
+    <div class="portal-nav-in">
+      <a class="portal-logo" href="index.html"><span class="portal-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11" r=".7" fill="#fff" stroke="none"/><circle cx="18.6" cy="13.6" r=".7" fill="#fff" stroke="none"/></svg></span>オンライン対戦ゲーム</a>
+      <span class="portal-game">花札 こいこい</span>
+      <a class="portal-back" href="index.html">ゲーム一覧へ戻る</a>
+    </div>
+  </nav>
+  
     <div class="wrap">
       <header class="top">
         <h1>花札 こいこい</h1>
