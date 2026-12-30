@@ -190,10 +190,10 @@
     /* ===== ポータル共通テーマ（index.html と統一） ===== */
     :root{
       --portal-bg:#0c1f1a; --portal-bg2:#123129; --portal-ink:#f7f2e3;
-      --portal-muted:rgba(247,242,227,.72); --portal-amber:#ffb02e;
+      --portal-muted:rgba(247,242,227,.86); --portal-amber:#ffb02e;
       --game-accent:#2f6fe4; --game-accent2:#223f96;
       --bg:transparent; --surface:#fffdf4; --surface-2:#f0ead8;
-      --ink:#21332b; --ink-soft:#5c6b62; --line:#e3dbc4;
+      --ink:#21332b; --ink-soft:#43564c; --line:#e3dbc4;
       --accent:#2f6fe4; --accent-ink:#ffffff;
       --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.38);
       --palette-bg:rgba(255,253,244,.93); --palette-border:rgba(33,51,43,.14);
@@ -252,6 +252,12 @@
     .card{background:#fffdf4;color:#21332b;border:0;border-radius:22px;
       box-shadow:0 18px 44px rgba(0,0,0,.30)}
     .card h2,.card h3,.howto h3,.step h3,.choice h2{color:#21332b}
+    .card p,.card li,.card label,.card .small,.card .hint,.card .empty-note,
+    .card .invite-sub,.card .field,.card .check{color:#3d5046;opacity:1}
+    .small{opacity:1}
+    input::placeholder,textarea::placeholder{color:#71837a;opacity:1}
+    .ghost{color:#21332b}
+    .portal-note{color:#43564c}
     .portal-fold-toggle{width:100%;font:inherit;font-weight:900;font-size:13.5px;cursor:pointer;
       border:0;border-radius:999px;padding:10px 16px;margin:0 0 10px;color:#21332b;background:#f0ead8}
     .portal-fold-body.portal-folded{display:none}
@@ -265,9 +271,9 @@
     input:focus,select:focus,textarea:focus{outline:3px solid rgba(255,176,46,.65);outline-offset:1px}
 
     /* メイク10・マインメイズの統一 */
-    :root{--panel:#fffdf4;--sub:#5c6b62;--sel:#21332b;--selt:#fffdf4;
+    :root{--panel:#fffdf4;--sub:#43564c;--sel:#21332b;--selt:#fffdf4;
       --op:var(--game-accent);--opt:#ffffff;--ok:#6cc58f;--bad:#f08a78;
-      --fg:#f7f2e3;--muted:rgba(247,242,227,.72);--btn:#f0ead8}
+      --fg:#f7f2e3;--muted:rgba(247,242,227,.86);--btn:#f0ead8}
     main > .top h1, body > h1{color:var(--portal-ink);padding-left:58px}
     body > h1{font-size:26px;font-weight:900;margin-top:8px}
     .intro p, main > .lead{color:var(--portal-muted)}
@@ -412,7 +418,7 @@
 
 
     /* 「画面を大きく」モード（メニュー／全画面で切替） */
-    html.portal-big header.top, html.portal-big body > header{display:none}
+    html.portal-big header.top, html.portal-big body > header, html.portal-big body > h1, html.portal-big main > .top{display:none}
     html.portal-big .wrap, html.portal-big main{max-width:none;width:100%;padding:10px}
     html.portal-big .layout, html.portal-big .room-grid, html.portal-big #hostView{grid-template-columns:minmax(0,1fr)}
     html.portal-big .controls, html.portal-big aside, html.portal-big .side,
@@ -2088,6 +2094,37 @@
     var b = document.getElementById(id);
     if(b) b.addEventListener("click", function(){ setTimeout(foldAll, 400); });
   });
+  // ゲーム開始で自動的に大画面、ロビーに戻ると自動的に通常サイズ
+  function autoBig(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener("click", function(){ setTimeout(function(){ setBig(true); }, 450); });
+  }
+  function autoSmall(id){
+    var b = document.getElementById(id);
+    if(b) b.addEventListener("click", function(){ setTimeout(function(){ setBig(false); }, 450); });
+  }
+  ["startGameBtn", "startBtn", "soloBtn", "start", "localBtn"].forEach(autoBig);
+  ["leaveBtn", "rematchBtn"].forEach(autoSmall);
+  var lobby = document.getElementById("lobbyView");
+  if(lobby && window.MutationObserver){
+    new MutationObserver(function(){
+      var visible = !lobby.classList.contains("hidden") && !lobby.hasAttribute("hidden");
+      if(visible) setBig(false);
+    }).observe(lobby, {attributes: true, attributeFilter: ["class", "hidden"]});
+  }
+  var statusText = document.getElementById("statusText");
+  if(statusText && window.MutationObserver){
+    var bigDone = false;
+    new MutationObserver(function(){
+      var t = statusText.textContent || "";
+      if(!bigDone && (t.indexOf("番です") >= 0)){
+        bigDone = true;
+        setBig(true);
+        foldAll();
+      }
+    }).observe(statusText, {childList: true, characterData: true, subtree: true});
+  }
+
 
 })();
 </script>
