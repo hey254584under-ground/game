@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>マインメイズ</title>
+<title>マインメイズ | 遊び場</title>
 <style>
 :root{
   box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
@@ -171,6 +171,44 @@ select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border
       body:has(#roomView:not([hidden])) header.top p{display:none}
     }
 
+
+    /* 1画面に収める（ページ全体はスクロールさせない） */
+    html,body{height:100%}
+    body{overflow:hidden}
+    .wrap{height:100dvh;display:flex;flex-direction:column;padding:10px 14px 12px;overflow:hidden}
+    header.top{flex:none;margin-bottom:8px}
+    .layout,.room-grid{flex:1;min-height:0;align-items:stretch}
+    .controls,.side,aside{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    .board-area{min-height:0;display:flex;flex-direction:column;align-items:center}
+    .board-frame{width:min(100%,calc(100dvh - 150px));margin-inline:auto}
+    .table{height:100%;min-height:0;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    .stage-body{min-height:0}
+    #lobbyView{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+    #roomView:not([hidden]){flex:1;min-height:0;display:flex}
+    #roomView .room-grid{flex:1;min-width:0}
+    body > header{flex:none;padding-top:10px;padding-bottom:2px}
+    body > header h1{font-size:30px}
+    body > main{flex:1;min-height:0;width:100%;padding:8px 14px 12px;overflow:hidden}
+    body:has(> main){display:flex;flex-direction:column;height:100dvh}
+    #hostView{height:100%;min-height:0;align-items:stretch}
+    #hostView > .card{max-height:100%;overflow-y:auto;overscroll-behavior:contain;scrollbar-width:thin}
+    #hostView > div:last-child{width:min(100%,calc((100dvh - 150px) * 1.6));margin-inline:auto;align-self:start}
+    #lobbyView.choices,#guestView{max-height:100%;overflow-y:auto;overscroll-behavior:contain}
+    @media(max-width:920px){
+      .layout,.room-grid{grid-template-rows:minmax(0,auto) minmax(0,1fr)}
+      .board-frame{width:min(100%,calc(100dvh - 330px))}
+      .table{height:auto;max-height:calc(100dvh - 300px)}
+      #hostView{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,auto) minmax(0,1fr)}
+      #hostView > div:last-child{order:-1;width:min(100%,calc((100dvh - 360px) * 1.6))}
+    }
+    @media(max-height:820px){
+      header.top p, body > header .lead{display:none}
+      header.top h1{font-size:24px}
+      body > header h1{font-size:24px}
+      .board-frame{width:min(100%,calc(100dvh - 104px))}
+      #hostView > div:last-child{width:min(100%,calc((100dvh - 104px) * 1.6))}
+    }
+
     /* 「画面を大きく」モード（メニュー／全画面で切替） */
     html.portal-big header.top, html.portal-big body > header{display:none}
     html.portal-big .wrap, html.portal-big main{max-width:none;width:100%;padding:10px}
@@ -185,7 +223,7 @@ select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border
     @media(prefers-reduced-motion:reduce){
       .portal-menu>summary,.portal-item,.btn{transition:none}
     }
-    @media(min-width:1024px){#board{width:min(72vh,780px)}} html.portal-big #board{width:min(96vw,calc(100vh - 24px))}
+    body{height:100dvh;padding:8px 10px;gap:6px} #board{flex:none;width:min(96vw,calc(100dvh - 292px),780px);height:auto;aspect-ratio:1/1;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr))} .c{min-width:0;min-height:0} .pad{flex:none;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,42px)} @media(max-height:780px){.help{display:none}#board{width:min(96vw,calc(100dvh - 252px),780px)}} html.portal-big #board{width:min(96vw,calc(100dvh - 24px))}
 </style>
 <meta name="theme-color" content="#0c1f1a">
 </head>
@@ -195,7 +233,7 @@ select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border
     <div class="portal-panel" role="menu">
       <div class="portal-panel-head">
         <span class="portal-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11" r=".7" fill="#fff" stroke="none"/><circle cx="18.6" cy="13.6" r=".7" fill="#fff" stroke="none"/></svg></span>
-        <div><b>マインメイズ</b><span>オンライン対戦ゲーム</span></div>
+        <div><b>マインメイズ</b><span>遊び場</span></div>
       </div>
       <a class="portal-item main" href="index.html">ゲーム一覧へ戻る <span aria-hidden="true">→</span></a>
       <button type="button" class="portal-item" id="portalBigBtn" aria-pressed="false">ゲーム画面を大きく <span aria-hidden="true">⛶</span></button>

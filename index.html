@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ブラウザだけで遊べるオンライン対戦ゲーム集。五目並べ、花札こいこい、パーティーゲーム、オンラインお絵描き、かたむけレース、育成バトル、メイク10、マインメイズ。">
-<title>オンライン対戦ゲーム｜ブラウザだけで、すぐ対戦</title>
+<meta name="description" content="遊び場">
+<title>遊び場</title>
 <style>
   :root{
     --bg:#0c1f1a; --bg2:#123129; --ink:#f7f2e3; --muted:rgba(247,242,227,.72);
@@ -47,13 +47,13 @@
   .btn.small{padding:9px 18px;font-size:14px}
 
   /* ---------- ヒーロー ---------- */
-  .hero{display:grid;grid-template-columns:1.05fr .95fr;gap:44px;align-items:center;padding:64px 0 30px}
-  @media(max-width:900px){.hero{grid-template-columns:1fr;padding-top:40px}}
+  .hero{padding:30px 0 0}
+  @media(max-width:900px){.hero{padding-top:22px}}
   .badge{display:inline-flex;gap:8px;align-items:center;font-size:13px;font-weight:800;letter-spacing:.08em;
     padding:7px 14px;border:1px solid var(--line);border-radius:999px;background:rgba(255,255,255,.05)}
   .badge i{width:8px;height:8px;border-radius:50%;background:var(--green);animation:pulse 1.8s infinite}
   @keyframes pulse{0%,100%{box-shadow:0 0 0 0 rgba(47,191,143,.5)}55%{box-shadow:0 0 0 8px rgba(47,191,143,0)}}
-  h1{font-size:clamp(40px,6.4vw,72px);line-height:1.14;margin:20px 0 16px;font-weight:900;letter-spacing:.01em}
+  h1{font-size:clamp(52px,7vw,84px);line-height:1.1;margin:0;font-weight:900;letter-spacing:.01em}
   h1 .grad{background:linear-gradient(92deg,var(--accent),var(--accent2) 55%,#ff4a8a);
     -webkit-background-clip:text;background-clip:text;color:transparent}
   .lead{color:var(--muted);font-size:clamp(15px,2vw,18px);max-width:34em;margin:0 0 28px}
@@ -94,7 +94,7 @@
   @media(max-width:900px){.showcase{min-height:0;margin-bottom:44px}.phone{bottom:-44px}}
 
   /* ---------- セクション共通 ---------- */
-  section{padding:44px 0}
+  section{padding:26px 0 44px}
   .sec-head{display:flex;align-items:end;gap:18px;flex-wrap:wrap;margin-bottom:22px}
   .sec-head h2{font-size:clamp(26px,4vw,38px);margin:0;font-weight:900}
   .sec-head p{margin:0;color:var(--muted);font-size:14px}
@@ -191,65 +191,25 @@
           <circle cx="16" cy="11" r=".6" fill="#2b1608"/><circle cx="18.6" cy="13.6" r=".6" fill="#2b1608"/>
         </svg>
       </span>
-      オンライン対戦ゲーム
+      遊び場
     </a>
     <div class="nav-links">
       <a href="#games">ゲーム一覧</a>
-      <a href="#how">遊び方</a>
-      <a class="btn small" href="#games">今すぐ対戦する</a>
+      <a class="btn small" href="#games">遊ぶ</a>
     </div>
   </div>
 </nav>
 
 <header class="wrap hero">
-  <div>
-    <span class="badge"><i aria-hidden="true"></i>インストール不要・ブラウザだけで対戦</span>
-    <h1>リンクを送れば、<br><span class="grad">その場で対戦</span>が<br>始まる。</h1>
-    <p class="lead">部屋を作って参加リンクやQRコードを送るだけ。友達はURLを開くだけで参加できます。
-      五目並べや花札の王道対戦から、スマホを傾けて操るレース、30秒育成バトル、数字パズルや迷路掘りまで全8ゲーム。</p>
-    <div class="hero-cta">
-      <a class="btn" href="#games">ゲームを選んで対戦する
-        <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
-      <a class="btn ghost" href="#how">遊び方を見る</a>
-    </div>
-    <div class="hero-stats">
-      <div class="stat"><b>8ゲーム</b><span>王道対戦から1人パズルまで</span></div>
-      <div class="stat"><b>QRで参加</b><span>スマホがコントローラーに</span></div>
-      <div class="stat"><b>登録なし</b><span>開いてすぐ遊べる</span></div>
-    </div>
-  </div>
-
-  <div class="showcase" aria-hidden="true">
-    <div class="window">
-      <div class="window-bar"><i></i><i></i><i></i><span>オンライン対戦ゲーム</span></div>
-      <div class="mini-grid">
-        <div class="mini m1"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7"><rect x="3.5" y="3.5" width="17" height="17" rx="2"/><path d="M9.2 3.5v17M14.8 3.5v17M3.5 9.2h17M3.5 14.8h17"/><circle cx="12" cy="12" r="2.5" fill="#fff" stroke="none"/><circle cx="17.6" cy="6.4" r="2.1"/></svg>五目並べ</div>
-        <div class="mini m2"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M12 20.5c-4.5-2.6-7-5.6-7-9.3C5 7.6 7.4 5 10.2 5c.8 0 1.4.3 1.8.8.4-.5 1-.8 1.8-.8C16.6 5 19 7.6 19 11.2c0 3.7-2.5 6.7-7 9.3Z"/></svg>花札</div>
-        <div class="mini m3"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M4 20 13.5 5.5a2.1 2.1 0 0 1 3.6 2.1L9 20H4Z"/><path d="M17 4.5v.01M20.5 8v.01M19.5 12.5v.01" stroke-width="2.6"/></svg>パーティー</div>
-        <div class="mini m4"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 19.5 9.5 9 20H4v-5L14.5 4.5Z"/><path d="m12.5 6.5 5 5"/></svg>お絵描き</div>
-        <div class="mini m5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.8 18.4h2.4"/><path d="m12 6.2 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3 1-2.1Z" fill="#fff" stroke="none"/></svg>かたむけ</div>
-        <div class="mini m6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>育成バトル</div>
-        <div class="mini m7"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M5 6.5 9.5 11M9.5 6.5 5 11M14.5 5.5v6M11.8 8.5h5.4M5.5 17.5h4M13 15.8v3.4M11.6 17.5h2.8"/></svg>メイク10</div>
-        <div class="mini m8"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 19.5 9.5 12 17l-5-5 7.5-7.5Z"/><path d="m7 12-3.5 3.5a2.1 2.1 0 1 0 3 3L10 15"/></svg>マインメイズ</div>
-      </div>
-    </div>
-    <div class="phone">
-      <div class="notch"></div>
-      <div class="pad"><div class="bubble"></div></div>
-      <p>スマホを傾けて<br>ボールを操ろう</p>
-    </div>
-    <div class="float-chip">⭐ 星を集めて1位を目指せ</div>
-  </div>
+  <h1><span class="grad">遊び場</span></h1>
 </header>
 
 <main class="wrap">
   <section id="games">
     <div class="sec-head reveal">
       <div>
-        <p class="eyebrow">Games</p>
-        <h2>ゲームを選ぶ</h2>
+        <h2>ゲーム</h2>
       </div>
-      <p>気分に合わせて絞り込めます</p>
       <div class="filters" role="group" aria-label="ゲームの絞り込み">
         <button class="chip" data-filter="all" aria-pressed="true">すべて</button>
         <button class="chip" data-filter="versus" aria-pressed="false">2人で対戦</button>
@@ -266,23 +226,11 @@
         </div>
         <div class="card-body">
           <h3>五目並べ</h3>
-          <p>15×15盤で先に5つ並べたほうが勝ち。観戦・再戦つきで、じっくり読み合う王道の対戦。</p>
           <div class="meta"><span>2人対戦</span><span>観戦OK</span><span>じっくり</span></div>
           <div class="play">対戦をはじめる<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
         </div>
       </a>
 
-      <a class="card reveal" href="hanafuda.html" data-tags="versus solo">
-        <div class="card-art a2"><span class="card-tag">和風・役作り</span>
-          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="9" r="3.2"/><path d="M12 5.8v.01M8.8 9h.01M15.2 9h.01M9.7 11.6l-.01.01M14.3 11.6l.01.01" stroke-width="2.4"/><path d="M5 21c2-3.4 4.4-5 7-5s5 1.6 7 5"/></svg>
-        </div>
-        <div class="card-body">
-          <h3>花札 こいこい</h3>
-          <p>1・3・6・12局から選べる本格こいこい。「こいこい」で勝負を続けるか、上がるかの駆け引き。CPU対戦もできます。</p>
-          <div class="meta"><span>2人対戦</span><span>CPU対戦</span><span>駆け引き</span></div>
-          <div class="play">札を配る<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
-        </div>
-      </a>
 
       <a class="card reveal" href="party.html" data-tags="party phone">
         <div class="card-art a3"><span class="card-tag">大人数・盛り上がる</span>
@@ -290,7 +238,6 @@
         </div>
         <div class="card-body">
           <h3>パーティーゲーム</h3>
-          <p>ホスト画面のQRコード・参加コードでスマホから参加。早押しクイズとお絵描き当てで、みんなでワイワイ。</p>
           <div class="meta"><span>みんなで</span><span>QRで参加</span><span>クイズ</span></div>
           <div class="play">QRで友達を呼ぶ<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
         </div>
@@ -302,7 +249,6 @@
         </div>
         <div class="card-body">
           <h3>オンラインお絵描き</h3>
-          <p>全画面キャンバスにみんなで同時にお絵描き。QキーでQRコードを表示して、その場で仲間を増やせます。</p>
           <div class="meta"><span>みんなで</span><span>同時描画</span><span>のんびり</span></div>
           <div class="play">キャンバスを開く<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
         </div>
@@ -314,7 +260,6 @@
         </div>
         <div class="card-body">
           <h3>かたむけレース</h3>
-          <p>PCがホスト画面、スマホが傾きコントローラー。スマホを傾けてボールを転がし、制限時間内に星を集める対戦レース。</p>
           <div class="meta"><span>みんなで</span><span>傾き操作</span><span>PC＋スマホ</span></div>
           <div class="play">スマホを傾けて参戦<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
         </div>
@@ -326,7 +271,6 @@
         </div>
         <div class="card-body">
           <h3>30秒育成！抽選三種競技バトル</h3>
-          <p>全5競技から3つを抽選。育成タイムのタイミングゲームで能力を育て、瓦割り・長距離走・障害物競走・幅跳び・ハンマー投げで対戦。1人でCPU対戦も。</p>
           <div class="meta"><span>みんなで</span><span>スマホ操作</span><span>CPU対戦</span></div>
           <div class="play">育成をはじめる<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
         </div>
@@ -338,7 +282,6 @@
         </div>
         <div class="card-body">
           <h3>メイク10</h3>
-          <p>4つの数を足す・引く・掛ける・割るで目標の数をつくるパズル。目標は10と24から選べて、ヒントや答え表示もあります。</p>
           <div class="meta"><span>1人で</span><span>計算パズル</span><span>じっくり</span></div>
           <div class="play">10をつくりにいく<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
         </div>
@@ -350,70 +293,18 @@
         </div>
         <div class="card-body">
           <h3>マインメイズ</h3>
-          <p>壁を掘りながら左下から右上のゴールへ。爆弾を避けてフラッグを立て、スキャンで周りを調べる迷路×マインスイーパー。難易度は4段階。</p>
           <div class="meta"><span>1人で</span><span>迷路</span><span>スマホ操作</span></div>
           <div class="play">掘ってゴールを目指す<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
         </div>
       </a>
     </div>
-    <p class="empty" id="emptyMsg">この条件のゲームはありません。別の絞り込みを試してね。</p>
+    <p class="empty" id="emptyMsg">ありません</p>
   </section>
 
-  <section id="how">
-    <div class="sec-head reveal">
-      <div>
-        <p class="eyebrow">How to play</p>
-        <h2>遊び方は、3ステップ</h2>
-      </div>
-    </div>
-    <div class="steps">
-      <div class="step reveal">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3" y="5" width="18" height="14" rx="3"/><path d="m10 9.5 5 2.5-5 2.5v-5Z" fill="currentColor" stroke="none"/></svg>
-        <h3>ゲームを選んで部屋を作る</h3>
-        <p>上のカードから遊びたいゲームを開くだけ。アカウント登録もインストールもいりません。</p>
-      </div>
-      <div class="step reveal">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"><rect x="3.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="13.5" y="3.5" width="7" height="7" rx="1.5"/><rect x="3.5" y="13.5" width="7" height="7" rx="1.5"/><path d="M13.5 13.5h3v3h-3zM20.5 16.5v4h-4"/></svg>
-        <h3>リンクかQRコードを送る</h3>
-        <p>参加リンクを送るか、ホスト画面のQRコードをスマホで読み取ってもらいます。参加コードの入力でもOK。</p>
-      </div>
-      <div class="step reveal">
-        <svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4Z"/><path d="M7 6H4.5a2.5 2.5 0 0 0 2.6 4.4M17 6h2.5a2.5 2.5 0 0 1-2.6 4.4"/></svg>
-        <h3>そろったら対戦スタート</h3>
-        <p>スマホを傾ける、連打する、タイミングを合わせる。操作はシンプルなので、初めての人でもすぐ競えます。</p>
-      </div>
-    </div>
-    <p class="note reveal">⚠️ ホスト側は対局中、タブを開いたままにしてください。ホストのタブを閉じると部屋も終わってしまいます。</p>
-  </section>
-
-  <section aria-label="特長">
-    <div class="features">
-      <div class="feature reveal">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M13 2.5 4.5 13.5H11L9.8 21.5 18.5 10H12l1-7.5Z" stroke-linejoin="round"/></svg></span>
-        <div><h3>開いてすぐ遊べる</h3><p>アプリのインストールも会員登録もなし。URLを開いた瞬間から対戦の準備ができます。</p></div>
-      </div>
-      <div class="feature reveal">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.8 18.4h2.4"/></svg></span>
-        <div><h3>スマホがコントローラー</h3><p>傾き・連打・スワイプ。PCの大画面とスマホの手触りを組み合わせた対戦が楽しめます。</p></div>
-      </div>
-      <div class="feature reveal">
-        <span class="ic"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="9" cy="8.5" r="3.2"/><path d="M3.5 20c.7-3.2 2.8-4.8 5.5-4.8s4.8 1.6 5.5 4.8M16 5.6a3.2 3.2 0 0 1 0 5.9M17.8 15.5c1.5.7 2.4 2.1 2.8 4.5"/></svg></span>
-        <div><h3>1人でも、みんなでも</h3><p>CPU対戦で練習してから友達と本番、という遊び方も。大人数パーティーにも対応します。</p></div>
-      </div>
-    </div>
-  </section>
-
-  <div class="final-cta reveal">
-    <h2>さあ、誰を誘う？</h2>
-    <p>まずは1ゲーム。リンクを送れば、相手は開くだけで参加できます。</p>
-    <a class="btn" href="#games">ゲーム一覧に戻る
-      <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M12 20V5M5 12l7-7 7 7"/></svg></a>
-  </div>
 </main>
 
 <footer class="wrap">
-  <span>オンライン対戦ゲーム — ブラウザだけで遊べる対戦ゲーム集</span>
-  <span>ホスト側は対局中、タブを開いたままにしてください</span>
+  <span>遊び場</span>
 </footer>
 
 <script>
