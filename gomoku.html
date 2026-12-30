@@ -346,6 +346,17 @@
     input::placeholder,textarea::placeholder{color:#71837a;opacity:1}
     .ghost{color:#21332b}
     .portal-note{color:#43564c}
+    /* 白・クリーム地の上の文字は必ず濃く（同化防止） */
+    .status-bar,.conn-pill,.stage-card,.qr-card,.howto .step{color:#21332b}
+    #statusText{color:#21332b;font-weight:900}
+    #statusSub,.stage-msg p{color:#43564c}
+    .stage-msg .big,.question-text,.stage-head{color:#21332b}
+    .player-chip{color:#21332b}
+    .conn-pill{font-weight:900}
+    .tile.t2{color:#241a00}
+    .seal{color:#ffffff}
+    .stat,.stat small,#log li{color:#21332b}
+    .stat small{color:#43564c}
     .portal-fold-toggle{width:100%;font:inherit;font-weight:900;font-size:13.5px;cursor:pointer;
       border:0;border-radius:999px;padding:10px 16px;margin:0 0 10px;color:#21332b;background:#f0ead8}
     .portal-fold-body.portal-folded{display:none}
@@ -519,7 +530,7 @@
     @media(prefers-reduced-motion:reduce){
       .portal-menu>summary,.portal-item,.btn{transition:none}
     }
-    
+    @media(max-width:640px){.layout{grid-template-columns:minmax(0,1fr);grid-template-areas:'board' 'controls';grid-template-rows:auto minmax(0,1fr);gap:8px}.board-area{display:flex;flex-direction:column;align-items:center;min-height:0}.status-bar{flex:none;width:100%;padding:8px 12px;margin-bottom:8px;gap:8px}#statusSub{display:none}#statusText{font-size:14px}.turn-stone{width:24px;height:24px}.board-frame{flex:none;width:min(94vw,calc(100dvh - 470px))}.controls{min-height:0;overflow-y:auto}.controls .card{padding:14px}.controls .card h2{font-size:18px;margin-bottom:8px}#lobbyCard>p{display:none}.or{margin:8px 0}.controls .btn{padding:12px 16px}.input-row{gap:8px}#roomCodeInput{min-width:0}} html.portal-big .board-frame{width:min(100%,calc(100dvh - 96px))}
 </style>
 <meta name="theme-color" content="#0c1f1a">
 </head>
