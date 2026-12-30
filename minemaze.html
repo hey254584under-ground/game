@@ -143,6 +143,8 @@ select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border
     select, #reset, .pad button{color:#21332b}
     #digbtn,#flagbtn,#scanbtn{color:#21332b !important;background:#f0ead8 !important;
       border:0 !important;border-radius:999px !important}
+    .mine-actions{display:flex;gap:8px;width:min(96vw,460px);flex:none}
+    .mine-actions button{flex:1;width:auto !important;height:46px !important;padding:0 4px}
 
     /* お絵描き画面の統一 */
     #palette{border-radius:22px;border:1px solid var(--palette-border);
@@ -237,7 +239,36 @@ select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border
       .portal-menu{top:8px;left:8px}
       .portal-menu>summary{width:44px;height:44px}
       .portal-panel{width:min(284px,calc(100vw - 16px))}
+      /* 遊びやすさ優先のスマホ構成 */
+      .status-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
+      .status-bar::-webkit-scrollbar{display:none}
+      .controls{padding-bottom:6px}
+      .room-grid{grid-template-rows:minmax(0,1fr) auto}
+      .stage-card{display:flex;flex-direction:column;min-height:0;height:100%}
+      .stage-body{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain}
+      .side{max-height:40dvh;overflow-y:auto;overscroll-behavior:contain}
+      .side #setupCard{order:-1}
+      .canvas-wrap canvas{width:100%;height:auto;display:block}
+      #pad{width:min(72vw,calc(100dvh - 440px),320px);margin:10px auto}
+      .stat{margin:8px 0;gap:8px}
+      .row button{flex:1}
+      #standings{font-size:13px;max-height:104px;overflow-y:auto}
+      .trainGrid{gap:8px;margin:10px 0}
+      .trainBtn{padding:12px 4px;font-size:15px}
+      .gauge{height:38px;margin:8px 0}
+      #trainStopBtn,#jumpBtn,#hammerBtn,#ljBtn{width:100%;min-height:64px;font-size:21px}
+      #swipeArea,#tileArea{height:34dvh !important;min-height:190px}
+      #palette{width:calc(100vw - 16px);max-height:36dvh;overflow-y:auto;overscroll-behavior:contain}
+      .go{width:100%;padding:16px 20px}
+      .mine-actions{display:flex;gap:8px;width:min(96vw,460px);flex:none}
+      .mine-actions button{flex:1;width:auto !important;height:46px !important;padding:0 4px}
     }
+    @media(max-height:500px) and (max-width:920px){
+      header.top,body > header{display:none}
+      .board-frame{width:min(100%,calc(100dvh - 70px))}
+      #pad{width:min(60vw,calc(100dvh - 190px))}
+    }
+
 
     /* 「画面を大きく」モード（メニュー／全画面で切替） */
     html.portal-big header.top, html.portal-big body > header{display:none}
@@ -253,7 +284,7 @@ select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border
     @media(prefers-reduced-motion:reduce){
       .portal-menu>summary,.portal-item,.btn{transition:none}
     }
-    body{height:100dvh;padding:8px 10px;gap:6px} #board{flex:none;width:min(96vw,calc(100dvh - 292px),780px);height:auto;aspect-ratio:1/1;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr))} .c{min-width:0;min-height:0} .pad{flex:none;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,42px)} @media(max-height:780px){.help{display:none}#board{width:min(96vw,calc(100dvh - 252px),780px)}} @media(max-width:640px){body>h1{font-size:22px;padding-left:0}.bar{gap:8px;font-size:.82rem}#board{width:min(96vw,calc(100dvh - 400px))}#digbtn,#flagbtn,#scanbtn{width:min(92vw,340px)!important;height:42px!important}} html.portal-big #board{width:min(96vw,calc(100dvh - 24px))}
+    body{height:100dvh;padding:8px 10px;gap:6px} #board{flex:none;width:min(96vw,calc(100dvh - 292px),780px);height:auto;aspect-ratio:1/1;grid-template-columns:repeat(15,minmax(0,1fr));grid-template-rows:repeat(15,minmax(0,1fr))} .c{min-width:0;min-height:0} .pad{flex:none;grid-template-columns:repeat(3,50px);grid-template-rows:repeat(2,42px)} @media(max-height:780px){.help{display:none}#board{width:min(96vw,calc(100dvh - 252px),780px)}} @media(max-width:640px){body>h1{font-size:22px;padding-left:0}.bar{gap:8px;font-size:.82rem}#board{width:min(96vw,calc(100dvh - 336px))}} html.portal-big #board{width:min(96vw,calc(100dvh - 24px))}
 </style>
 <meta name="theme-color" content="#0c1f1a">
 </head>
@@ -282,9 +313,7 @@ select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border
   <button data-k="a">A</button><button data-k="s">S</button><button data-k="d">D</button>
 </div>
 <button id="reset2" class="pad-dig" style="display:none"></button>
-<button id="digbtn" style="width:182px;height:44px;background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:700;cursor:pointer">掘る (Space)</button>
-<button id="flagbtn" style="width:182px;height:44px;background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:700;cursor:pointer">🚩 フラッグ (Q)</button>
-<button id="scanbtn" style="width:182px;height:44px;background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:700;cursor:pointer">📡 スキャン (E)</button>
+<div class="mine-actions"><button id="digbtn" style="width:182px;height:44px;background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:700;cursor:pointer">掘る (Space)</button><button id="flagbtn" style="width:182px;height:44px;background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:700;cursor:pointer">🚩 フラッグ (Q)</button><button id="scanbtn" style="width:182px;height:44px;background:var(--btn);color:var(--fg);border:1px solid var(--line);border-radius:8px;font:inherit;font-weight:700;cursor:pointer">📡 スキャン (E)</button></div>
 <div class="help">WASD / 矢印キー：未掘削のマスに向かうと向きを変え、掘り済みのマスには移動。<br>Space：向いているマスを掘って周囲8マスの爆弾数を確認。爆弾を掘ると即ゲームオーバー。<br>Q：向いている未掘削マスにフラッグを置く／外す（旗のマスは掘れません）。<br>E：スキャン（1ゲーム3回）。自分の周囲8マスの爆弾を透視し、💣と安全✓が印として残ります。</div>
 <script>
 const N=15,cells=[];let BOMBS=40;
