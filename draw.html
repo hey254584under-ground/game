@@ -346,6 +346,36 @@
       #hostView > div:last-child{width:min(100%,calc((100dvh - 104px) * 1.6))}
     }
 
+
+    /* スマホ用レイアウト（PCと切り替え） */
+    @media(max-width:640px){
+      .wrap{padding:8px 10px 10px}
+      header.top{padding-left:54px;min-height:44px}
+      header.top h1{font-size:21px}
+      body > header{padding:8px 12px 0 62px;text-align:left}
+      body > header h1{font-size:22px}
+      body > main{padding:6px 10px 10px}
+      .card{border-radius:18px}
+      input,select,textarea{font-size:16px;min-height:46px}
+      button,.btn{min-height:44px}
+      .layout,.room-grid{gap:10px}
+      .board-frame{width:min(100%,calc(100dvh - 320px))}
+      .status-bar{padding:9px 12px;margin-bottom:9px;gap:8px}
+      .lobby-grid{grid-template-columns:1fr;gap:12px}
+      .stage-head{padding:12px 14px 8px}
+      .stage-body{padding:4px 12px 14px}
+      .choices{grid-template-columns:1fr;gap:10px;margin:8px auto}
+      .choice{padding:16px 14px}
+      .choice .icon{font-size:36px}
+      .choice p{min-height:0}
+      #guestView{padding:16px 14px}
+      #hostView{gap:10px}
+      #hostView > div:last-child{width:min(100%,calc((100dvh - 440px) * 1.6))}
+      .portal-menu{top:8px;left:8px}
+      .portal-menu>summary{width:44px;height:44px}
+      .portal-panel{width:min(284px,calc(100vw - 16px))}
+    }
+
     /* 「画面を大きく」モード（メニュー／全画面で切替） */
     html.portal-big header.top, html.portal-big body > header{display:none}
     html.portal-big .wrap, html.portal-big main{max-width:none;width:100%;padding:10px}

@@ -213,6 +213,36 @@ button:focus-visible{outline:3px solid var(--bad);outline-offset:3px}
       #hostView > div:last-child{width:min(100%,calc((100dvh - 104px) * 1.6))}
     }
 
+
+    /* スマホ用レイアウト（PCと切り替え） */
+    @media(max-width:640px){
+      .wrap{padding:8px 10px 10px}
+      header.top{padding-left:54px;min-height:44px}
+      header.top h1{font-size:21px}
+      body > header{padding:8px 12px 0 62px;text-align:left}
+      body > header h1{font-size:22px}
+      body > main{padding:6px 10px 10px}
+      .card{border-radius:18px}
+      input,select,textarea{font-size:16px;min-height:46px}
+      button,.btn{min-height:44px}
+      .layout,.room-grid{gap:10px}
+      .board-frame{width:min(100%,calc(100dvh - 320px))}
+      .status-bar{padding:9px 12px;margin-bottom:9px;gap:8px}
+      .lobby-grid{grid-template-columns:1fr;gap:12px}
+      .stage-head{padding:12px 14px 8px}
+      .stage-body{padding:4px 12px 14px}
+      .choices{grid-template-columns:1fr;gap:10px;margin:8px auto}
+      .choice{padding:16px 14px}
+      .choice .icon{font-size:36px}
+      .choice p{min-height:0}
+      #guestView{padding:16px 14px}
+      #hostView{gap:10px}
+      #hostView > div:last-child{width:min(100%,calc((100dvh - 440px) * 1.6))}
+      .portal-menu{top:8px;left:8px}
+      .portal-menu>summary{width:44px;height:44px}
+      .portal-panel{width:min(284px,calc(100vw - 16px))}
+    }
+
     /* 「画面を大きく」モード（メニュー／全画面で切替） */
     html.portal-big header.top, html.portal-big body > header{display:none}
     html.portal-big .wrap, html.portal-big main{max-width:none;width:100%;padding:10px}
@@ -227,7 +257,7 @@ button:focus-visible{outline:3px solid var(--bad);outline-offset:3px}
     @media(prefers-reduced-motion:reduce){
       .portal-menu>summary,.portal-item,.btn{transition:none}
     }
-    main{min-height:0;display:flex;flex-direction:column;padding:14px 16px 12px;overflow:hidden} .tiles{min-height:0} #log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain} .stats{margin-bottom:10px} .ops{margin:10px 0 6px} #msg{min-height:34px} @media(min-width:1024px){main{max-width:660px}.tile{min-width:96px;height:104px;font-size:46px}.op{width:74px;height:60px}} @media(max-height:700px){.tile{height:72px;min-width:64px;font-size:32px}.op{width:54px;height:46px;font-size:23px}h1{font-size:27px}.intro{padding:14px 0 4px}}
+    main{min-height:0;display:flex;flex-direction:column;padding:14px 16px 12px;overflow:hidden} .tiles{min-height:0} #log{flex:1;min-height:0;overflow-y:auto;overscroll-behavior:contain} .stats{margin-bottom:10px} .ops{margin:10px 0 6px} #msg{min-height:34px} @media(min-width:1024px){main{max-width:660px}.tile{min-width:96px;height:104px;font-size:46px}.op{width:74px;height:60px}} @media(max-width:640px){main{padding:10px 12px}.tiles{flex-wrap:nowrap;gap:6px}.tile{flex:1;min-width:0;height:84px;font-size:34px;padding:0 2px}.ops{gap:6px}.op{width:56px;height:50px}.acts button{padding:10px 12px}} @media(max-height:700px){.tile{height:72px;min-width:64px;font-size:32px}.op{width:54px;height:46px;font-size:23px}h1{font-size:27px}.intro{padding:14px 0 4px}}
 </style>
 <meta name="theme-color" content="#0c1f1a">
 </head>
