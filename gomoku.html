@@ -301,14 +301,16 @@
     :focus-visible{outline:3px solid var(--portal-amber);outline-offset:3px}
 
     /* 小さなメニューボタン（押して開く） */
-    .portal-menu{position:fixed;top:12px;left:12px;z-index:60}
-    .portal-menu>summary{list-style:none;cursor:pointer;width:46px;height:46px;border-radius:50%;
+    .portal-menu{position:fixed;top:10px;left:10px;z-index:60;transition:opacity .45s ease}
+    .portal-menu>summary{list-style:none;cursor:pointer;width:40px;height:40px;border-radius:50%;
       display:grid;place-items:center;background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));
       box-shadow:0 10px 26px rgba(0,0,0,.38);border:2px solid rgba(255,255,255,.35);
       transition:transform .15s;-webkit-tap-highlight-color:transparent}
     .portal-menu>summary::-webkit-details-marker{display:none}
     .portal-menu>summary:hover{transform:translateY(-1px) scale(1.04)}
-    .portal-menu>summary svg{width:22px;height:22px}
+    .portal-menu>summary svg{width:19px;height:19px}
+    .portal-menu.portal-dim{opacity:.28}
+    .portal-menu:hover,.portal-menu[open]{opacity:1}
     .portal-menu[open]>summary{background:#21332b}
     .portal-panel{position:absolute;top:56px;left:0;width:min(284px,86vw);
       background:#fffdf4;color:#21332b;border-radius:20px;padding:16px;
@@ -358,6 +360,7 @@
     .stat,.stat small,#log li{color:#21332b}
     .stat small{color:#43564c}
     #toast{background:#21332b;color:#f7f2e3}
+    .actions button:disabled{color:rgba(247,242,227,.7);opacity:.6}
     .portal-fold-toggle{width:100%;font:inherit;font-weight:900;font-size:13.5px;cursor:pointer;
       border:0;border-radius:999px;padding:10px 16px;margin:0 0 10px;color:#21332b;background:#f0ead8}
     .portal-fold-body.portal-folded{display:none}
@@ -484,7 +487,8 @@
       #hostView{gap:10px}
       #hostView > div:last-child{width:min(100%,calc((100dvh - 440px) * 1.6))}
       .portal-menu{top:8px;left:8px}
-      .portal-menu>summary{width:44px;height:44px}
+      .portal-menu>summary{width:38px;height:38px}
+      .lead,.intro{padding-left:50px}
       .portal-panel{width:min(284px,calc(100vw - 16px))}
       /* 遊びやすさ優先のスマホ構成 */
       .status-bar{flex-wrap:nowrap;overflow-x:auto;scrollbar-width:none}
@@ -2125,6 +2129,20 @@
     </script>
   <script id="portal-menu-script">
 (function(){
+  var menuEl = document.getElementById("portalMenu");
+  if(menuEl){
+    var dimTimer = null;
+    function armDim(){
+      menuEl.classList.remove("portal-dim");
+      clearTimeout(dimTimer);
+      dimTimer = setTimeout(function(){ if(!menuEl.open) menuEl.classList.add("portal-dim"); }, 2500);
+    }
+    ["pointerdown", "touchstart", "keydown"].forEach(function(ev){
+      document.addEventListener(ev, armDim, {passive: true});
+    });
+    menuEl.addEventListener("toggle", armDim);
+    armDim();
+  }
   "use strict";
   var menu = document.getElementById("portalMenu");
   var bigBtn = document.getElementById("portalBigBtn");
