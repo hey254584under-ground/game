@@ -270,7 +270,7 @@ select{background:var(--btn);color:var(--fg);border:1px solid var(--line);border
       .choice{padding:14px 16px}
       .choice .icon{font-size:26px;line-height:1.2}
       .choice h2{font-size:19px;margin:2px 0 8px}
-      .choice p{display:none}
+      .choice p:not(:has(button,input,select)){display:none}
       .choice input,.choice select{padding:10px 14px}
       .choice button{padding:11px 18px}
       .portal-panel{width:min(284px,calc(100vw - 16px))}
