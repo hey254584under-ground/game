@@ -1,0 +1,416 @@
+<!doctype html>
+<html lang="ja">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>メイク10</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Dela+Gothic+One&family=Zen+Kaku+Gothic+New:wght@400;700&display=swap">
+<style>
+:root{--bg:#e6edf0;--panel:#fbfcfd;--ink:#1f2a44;--sub:#5a6680;--line:#b9c4d0;--op:#243b6b;--opt:#fff;--ok:#2f7d4f;--bad:#b4402f;--sel:#1f2a44;--selt:#fff;color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#141b2b;--panel:#1e2740;--ink:#e8edf6;--sub:#9aa7c2;--line:#33405e;--op:#5f84d6;--opt:#0f1626;--ok:#6cc58f;--bad:#f08a78;--sel:#e8edf6;--selt:#141b2b;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#141b2b;--panel:#1e2740;--ink:#e8edf6;--sub:#9aa7c2;--line:#33405e;--op:#5f84d6;--opt:#0f1626;--ok:#6cc58f;--bad:#f08a78;--sel:#e8edf6;--selt:#141b2b;color-scheme:dark}
+*{box-sizing:border-box}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+body{margin:0;background:var(--bg);color:var(--ink);font-family:'Zen Kaku Gothic New','Hiragino Sans','Yu Gothic',system-ui,sans-serif;line-height:1.6}
+main{max-width:480px;margin:0 auto;padding:20px 16px 40px}
+h1{font-family:'Dela Gothic One','Hiragino Sans',system-ui,sans-serif;font-weight:400;font-size:34px;margin:0;letter-spacing:.02em;line-height:1.2}
+.lead{margin:4px 0 16px;color:var(--sub);font-size:14px}
+.top{display:flex;justify-content:space-between;align-items:flex-end;gap:12px}
+.seg{display:flex;border:2px solid var(--ink);border-radius:10px;overflow:hidden}
+.seg button{border:0;background:transparent;color:var(--ink);font:700 14px inherit;font-family:inherit;padding:6px 14px;cursor:pointer}
+.seg button[aria-pressed="true"]{background:var(--sel);color:var(--selt)}
+.stats{display:flex;gap:8px;margin-bottom:20px}
+.stat{flex:1;background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:8px 10px}
+.stat small{display:block;color:var(--sub);font-size:12px}
+.stat b{font-family:'Dela Gothic One',system-ui,sans-serif;font-weight:400;font-size:22px;font-variant-numeric:tabular-nums}
+.target{text-align:center;font-size:15px;margin-bottom:10px}
+.target b{font-family:'Dela Gothic One',system-ui,sans-serif;font-weight:400;font-size:20px}
+.tiles{display:flex;justify-content:center;gap:10px;min-height:108px;flex-wrap:wrap}
+.tile{font-family:'Dela Gothic One','Hiragino Sans',system-ui,sans-serif;font-size:38px;min-width:76px;height:92px;padding:0 10px;border-radius:14px;border:2px solid var(--ink);border-bottom-width:7px;background:var(--panel);color:var(--ink);cursor:pointer;transition:transform .08s}
+.tile.frac{font-size:26px}
+.tile:active{transform:translateY(3px);border-bottom-width:4px}
+.tile[aria-pressed="true"]{background:var(--sel);color:var(--selt)}
+.tile.win{background:var(--ok);border-color:var(--ok);color:#fff;animation:pop .5s}
+@keyframes pop{0%{transform:scale(.85)}60%{transform:scale(1.12)}100%{transform:scale(1)}}
+.ops{display:flex;justify-content:center;gap:10px;margin:18px 0 12px}
+.op{width:64px;height:56px;border-radius:50%;border:0;background:var(--op);color:var(--opt);font-size:28px;font-weight:700;font-family:inherit;cursor:pointer}
+.op[aria-pressed="true"]{outline:4px solid var(--ink);outline-offset:3px}
+button:focus-visible{outline:3px solid var(--bad);outline-offset:3px}
+#msg{min-height:52px;text-align:center;font-weight:700;padding:6px 8px}
+#msg.bad{color:var(--bad)}#msg.ok{color:var(--ok)}
+.acts{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:6px}
+.acts button{font:700 14px inherit;font-family:inherit;padding:9px 14px;border-radius:10px;border:2px solid var(--ink);background:transparent;color:var(--ink);cursor:pointer}
+.acts button:disabled{opacity:.35;cursor:default}
+.acts .next{background:var(--sel);color:var(--selt)}
+#log{margin:18px 0 0;padding:0;list-style:none;display:grid;gap:6px}
+#log li{background:var(--panel);border:1px solid var(--line);border-radius:8px;padding:6px 12px;font-variant-numeric:tabular-nums}
+#log li.ans{border-color:var(--ok)}
+.log-h{margin:18px 0 0;font-size:14px;color:var(--sub)}
+[hidden]{display:none!important}
+.intro{text-align:center;padding:36px 0 12px}
+.intro p{color:var(--sub);margin:0 0 28px}
+.go{font-family:'Dela Gothic One','Hiragino Sans',system-ui,sans-serif;font-size:28px;padding:18px 52px;border-radius:16px;border:2px solid var(--ink);border-bottom-width:8px;background:var(--sel);color:var(--selt);cursor:pointer;transition:transform .08s}
+.go:active{transform:translateY(3px);border-bottom-width:5px}
+@media (prefers-reduced-motion:reduce){.tile,.tile.win,.go{animation:none;transition:none}}
+</style>
+<style id="portal-theme">
+    /* ===== ポータル共通テーマ（index.html と統一） ===== */
+    :root{
+      --portal-bg:#0c1f1a; --portal-bg2:#123129; --portal-ink:#f7f2e3;
+      --portal-muted:rgba(247,242,227,.72); --portal-amber:#ffb02e;
+      --game-accent:#e4a72e; --game-accent2:#b07d10;
+      --bg:transparent; --surface:#fffdf4; --surface-2:#f0ead8;
+      --ink:#21332b; --ink-soft:#5c6b62; --line:#e3dbc4;
+      --accent:#e4a72e; --accent-ink:#ffffff;
+      --radius:22px; --shadow:0 24px 60px rgba(0,0,0,.38);
+      --palette-bg:rgba(255,253,244,.93); --palette-border:rgba(33,51,43,.14);
+      --palette-fg:#21332b; --palette-dim:#6b7a70;
+      --card-bg:#fffdf4; --card-fg:#21332b; --card-dim:#5c6b62;
+      --input-border:rgba(33,51,43,.22);
+    }
+    body{
+      background:
+        radial-gradient(900px 520px at 85% -10%,rgba(255,176,46,.20),transparent 60%),
+        radial-gradient(800px 560px at -10% 20%,rgba(47,191,143,.18),transparent 60%),
+        linear-gradient(180deg,var(--portal-bg2),var(--portal-bg) 55%) !important;
+      color:var(--portal-ink);
+      font-family:"Hiragino Kaku Gothic ProN","Hiragino Sans","Yu Gothic UI","Yu Gothic",Meiryo,system-ui,sans-serif;
+    }
+    ::selection{background:var(--portal-amber);color:#2b1608}
+    :focus-visible{outline:3px solid var(--portal-amber);outline-offset:3px}
+
+    /* 小さなメニューボタン（押して開く） */
+    .portal-menu{position:fixed;top:12px;left:12px;z-index:60}
+    .portal-menu>summary{list-style:none;cursor:pointer;width:46px;height:46px;border-radius:50%;
+      display:grid;place-items:center;background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));
+      box-shadow:0 10px 26px rgba(0,0,0,.38);border:2px solid rgba(255,255,255,.35);
+      transition:transform .15s;-webkit-tap-highlight-color:transparent}
+    .portal-menu>summary::-webkit-details-marker{display:none}
+    .portal-menu>summary:hover{transform:translateY(-1px) scale(1.04)}
+    .portal-menu>summary svg{width:22px;height:22px}
+    .portal-menu[open]>summary{background:#21332b}
+    .portal-panel{position:absolute;top:56px;left:0;width:min(284px,86vw);
+      background:#fffdf4;color:#21332b;border-radius:20px;padding:16px;
+      box-shadow:0 24px 60px rgba(0,0,0,.42)}
+    .portal-panel-head{display:flex;align-items:center;gap:10px;margin-bottom:12px}
+    .portal-mark{width:36px;height:36px;border-radius:11px;display:grid;place-items:center;flex:none;
+      background:linear-gradient(135deg,var(--game-accent),var(--game-accent2))}
+    .portal-mark svg{width:21px;height:21px}
+    .portal-panel-head b{display:block;line-height:1.35;font-size:15px}
+    .portal-panel-head span{display:block;font-size:12px;color:#5c6b62;line-height:1.4}
+    .portal-item{display:flex;align-items:center;justify-content:space-between;gap:10px;width:100%;
+      font:inherit;font-weight:900;font-size:14.5px;text-align:left;cursor:pointer;text-decoration:none;
+      border:0;border-radius:999px;padding:12px 18px;margin-top:8px;color:#21332b;background:#f0ead8;
+      box-shadow:none;transition:transform .12s}
+    .portal-item:hover{transform:translateY(-1px)}
+    .portal-item.main{background:linear-gradient(135deg,var(--portal-amber),#ff6b4a);color:#2b1608;
+      box-shadow:0 8px 22px rgba(255,107,74,.32)}
+    .portal-item[aria-pressed="true"]{background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));color:#fff}
+    .portal-note{font-size:12px;color:#5c6b62;line-height:1.6;margin:11px 2px 0}
+
+    /* 見出し・カード・ボタン・入力の統一 */
+    header.top{padding-left:58px;min-height:46px;align-content:center}
+    body > header{padding-inline:64px}
+    header.top h1, body > header h1{
+      font-family:inherit;font-weight:900;letter-spacing:.01em;color:var(--portal-ink)}
+    header.top p, body > header .lead{color:var(--portal-muted)}
+    .seal{background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));
+      border-radius:999px;padding:6px 14px;transform:none}
+    .card{background:#fffdf4;color:#21332b;border:0;border-radius:22px;
+      box-shadow:0 18px 44px rgba(0,0,0,.30)}
+    .btn{border-radius:999px;transition:transform .15s,box-shadow .15s}
+    .btn:hover{transform:translateY(-1px)}
+    .btn.primary, .primary{background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));
+      border-color:transparent;color:#fff;box-shadow:0 10px 24px rgba(0,0,0,.28)}
+    button.sub{background:linear-gradient(135deg,#2fbf8f,#12705f);box-shadow:0 4px 0 #0c4a3e}
+    
+    input,select,textarea{border-radius:14px}
+    input:focus,select:focus,textarea:focus{outline:3px solid rgba(255,176,46,.65);outline-offset:1px}
+
+    /* メイク10・マインメイズの統一 */
+    :root{--panel:#fffdf4;--sub:#5c6b62;--sel:#21332b;--selt:#fffdf4;
+      --op:var(--game-accent);--opt:#ffffff;--ok:#6cc58f;--bad:#f08a78;
+      --fg:#f7f2e3;--muted:rgba(247,242,227,.72);--btn:#f0ead8}
+    main > .top h1, body > h1{color:var(--portal-ink);padding-left:58px}
+    body > h1{font-size:26px;font-weight:900;margin-top:8px}
+    .intro p, main > .lead{color:var(--portal-muted)}
+    .target, #msg{color:var(--portal-ink)}
+    #msg.ok{color:var(--ok)} #msg.bad{color:var(--bad)}
+    .seg{border-color:rgba(247,242,227,.45)}
+    .seg button{color:var(--portal-ink)}
+    .seg button[aria-pressed="true"]{background:var(--portal-amber);color:#2b1608}
+    .acts button{color:var(--portal-ink);border-color:rgba(247,242,227,.45)}
+    .acts .next{background:linear-gradient(135deg,var(--portal-amber),#ff6b4a);color:#2b1608;border-color:transparent}
+    .go{background:linear-gradient(135deg,var(--portal-amber),#ff6b4a);color:#2b1608;border-color:transparent}
+    .bar, .help{color:var(--portal-muted)}
+    .bar b{color:var(--portal-ink)}
+    select, #reset, .pad button{color:#21332b}
+    #digbtn,#flagbtn,#scanbtn{color:#21332b !important;background:#f0ead8 !important;
+      border:0 !important;border-radius:999px !important}
+
+    /* お絵描き画面の統一 */
+    #palette{border-radius:22px;border:1px solid var(--palette-border);
+      backdrop-filter:blur(12px);-webkit-backdrop-filter:blur(12px);
+      box-shadow:0 18px 44px rgba(0,0,0,.28)}
+    .qr-card{border-radius:24px}
+    #copyBtn,#joinBtn{background:linear-gradient(135deg,var(--game-accent),var(--game-accent2));
+      color:#fff;border-radius:999px;font-weight:900}
+
+    /* PCではゲーム画面を大きく（ホスト画面優先） */
+    @media(min-width:1024px){
+      .wrap{max-width:min(1580px,100% - 28px);padding:14px 6px 26px}
+      main{max-width:min(1580px,100% - 28px)}
+      header.top{margin-bottom:10px}
+      header.top h1{font-size:30px}
+      .layout{grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+      .room-grid{grid-template-columns:minmax(0,1fr) 320px;gap:14px}
+      .board-frame{width:min(100%,calc(100vh - 150px));margin-inline:auto}
+      .table{min-height:calc(100vh - 150px)}
+      .stage-body{min-height:calc(100vh - 230px)}
+      #hostView{grid-template-columns:280px minmax(0,1fr);gap:14px}
+      #hostView > div:last-child{width:min(100%,calc((100vh - 170px) * 1.6));margin-inline:auto}
+      body:has(#hostView:not(.hidden)) > header{padding-top:8px;padding-bottom:0}
+      body:has(#hostView:not(.hidden)) > header .lead{display:none}
+      body:has(#hostView:not(.hidden)) > header h1{font-size:27px}
+      body:has(#roomView:not([hidden])) header.top p{display:none}
+    }
+
+    /* 「画面を大きく」モード（メニュー／全画面で切替） */
+    html.portal-big header.top, html.portal-big body > header{display:none}
+    html.portal-big .wrap, html.portal-big main{max-width:none;width:100%;padding:10px}
+    html.portal-big .layout, html.portal-big .room-grid, html.portal-big #hostView{grid-template-columns:minmax(0,1fr)}
+    html.portal-big .controls, html.portal-big aside, html.portal-big .side,
+    html.portal-big #hostView > .card{display:none}
+    html.portal-big .board-frame{width:min(100%,calc(100vh - 24px))}
+    html.portal-big .table{min-height:calc(100vh - 24px)}
+    html.portal-big .stage-body{min-height:calc(100vh - 110px)}
+    html.portal-big #hostView > div:last-child{width:min(100%,calc((100vh - 56px) * 1.6))}
+    html.portal-big #palette{transform:translateX(-50%) scale(.86);transform-origin:bottom center}
+    @media(prefers-reduced-motion:reduce){
+      .portal-menu>summary,.portal-item,.btn{transition:none}
+    }
+    @media(min-width:1024px){main{max-width:660px;padding-top:30px}.tile{min-width:96px;height:110px;font-size:46px}.op{width:74px;height:64px}}
+</style>
+<meta name="theme-color" content="#0c1f1a">
+</head>
+<body>
+  <details class="portal-menu" id="portalMenu">
+    <summary aria-label="メニューを開く" title="メニュー"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg></summary>
+    <div class="portal-panel" role="menu">
+      <div class="portal-panel-head">
+        <span class="portal-mark" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.1" stroke-linecap="round" aria-hidden="true"><rect x="2.5" y="7" width="19" height="11" rx="5.5"/><path d="M7.5 10.5v4M5.5 12.5h4"/><circle cx="16" cy="11" r=".7" fill="#fff" stroke="none"/><circle cx="18.6" cy="13.6" r=".7" fill="#fff" stroke="none"/></svg></span>
+        <div><b>メイク10</b><span>オンライン対戦ゲーム</span></div>
+      </div>
+      <a class="portal-item main" href="index.html">ゲーム一覧へ戻る <span aria-hidden="true">→</span></a>
+      <button type="button" class="portal-item" id="portalBigBtn" aria-pressed="false">ゲーム画面を大きく <span aria-hidden="true">⛶</span></button>
+      <button type="button" class="portal-item" id="portalFsBtn">全画面表示 <span aria-hidden="true">↗</span></button>
+      <p class="portal-note" id="portalMenuNote">対戦が始まってから「全画面表示」にすると、操作パネルが隠れて画面いっぱいに遊べます。</p>
+    </div>
+  </details>
+  
+<main>
+  <div class="top">
+    <div><h1 id="title">メイク10</h1></div>
+    <div class="seg" role="group" aria-label="目標の数">
+      <button data-t="10" aria-pressed="true">10</button>
+      <button data-t="24" aria-pressed="false">24</button>
+    </div>
+  </div>
+  <p class="lead" id="lead"></p>
+  <div class="intro" id="intro">
+    <p>4つの数を足す・引く・掛ける・割るで、目標の数をつくるパズルです。<br>右上で目標を選んで、スタートを押してください。</p>
+    <button class="go" id="start">スタート</button>
+  </div>
+  <div id="game" hidden>
+  <div class="stats">
+    <div class="stat"><small>連続正解</small><b id="streak">0</b></div>
+    <div class="stat"><small>正解した数</small><b id="solved">0</b></div>
+    <div class="stat"><small>経過時間</small><b id="time">0:00</b></div>
+  </div>
+  <div class="target" id="target"></div>
+  <div class="tiles" id="tiles"></div>
+  <div class="ops" id="ops"></div>
+  <div id="msg" role="status" aria-live="polite"></div>
+  <div class="acts">
+    <button id="undo">ひとつ戻す</button>
+    <button id="reset">最初から</button>
+    <button id="hint">ヒント</button>
+    <button id="answer">答えを見る</button>
+    <button id="next" class="next">次の問題</button>
+  </div>
+  <p class="log-h" id="logh" hidden>これまでの計算</p>
+  <ul id="log"></ul>
+  </div>
+</main>
+<script>
+const OPS=['+','−','×','÷'];
+const $=s=>document.querySelector(s);
+const gcd=(a,b)=>b?gcd(b,a%b):Math.abs(a);
+const F=(n,d=1)=>{const g=gcd(n,d)||1;n/=g;d/=g;if(d<0){n=-n;d=-d}return[n,d]};
+const eq=(a,b)=>a[0]===b[0]&&a[1]===b[1];
+const fm=f=>f[1]===1?String(f[0]):f[0]+'/'+f[1];
+const ap=(a,o,b)=>o==='+'?F(a[0]*b[1]+b[0]*a[1],a[1]*b[1]):o==='−'?F(a[0]*b[1]-b[0]*a[1],a[1]*b[1]):o==='×'?F(a[0]*b[0],a[1]*b[1]):(b[0]?F(a[0]*b[1],a[1]*b[0]):null);
+
+function solve(l,T){
+  if(l.length===1)return eq(l[0],T)?[]:null;
+  for(let i=0;i<l.length;i++)for(let j=0;j<l.length;j++){
+    if(i===j)continue;
+    for(const o of OPS){
+      if((o==='+'||o==='×')&&i>j)continue;
+      const r=ap(l[i],o,l[j]);if(!r)continue;
+      const rest=l.filter((_,k)=>k!==i&&k!==j);rest.push(r);
+      const s=solve(rest,T);
+      if(s)return[{a:l[i],o,b:l[j],r},...s];
+    }
+  }
+  return null;
+}
+
+let T=10,items=[],start=[],sel=null,op=null,hist=[],log=[],ans=null,t0=0,done=false,cheat=false,solved=0,streak=0;
+
+function msg(t,c=''){const m=$('#msg');m.textContent=t;m.className=c}
+const fmtTime=ms=>{const s=Math.floor(ms/1000);return Math.floor(s/60)+':'+String(s%60).padStart(2,'0')};
+
+function newGame(){
+  let d;
+  do{d=[0,0,0,0].map(()=>1+Math.floor(Math.random()*9))}while(!solve(d.map(n=>F(n)),F(T)));
+  start=d.map(n=>F(n));items=start.slice();
+  sel=op=null;hist=[];log=[];ans=null;done=false;cheat=false;t0=Date.now();
+  msg('数字、記号、数字の順にタップして計算します。');
+  render();
+}
+
+function render(){
+  $('#title').textContent='メイク'+T;
+  $('#lead').textContent='4つの数を足す・引く・掛ける・割るで、'+T+'をつくろう。数は1回ずつ使います。';
+  $('#target').innerHTML='めざす数: <b>'+T+'</b>';
+  $('#tiles').innerHTML=items.map((f,i)=>{
+    const w=done&&items.length===1?' win':'';
+    return '<button class="tile'+(f[1]!==1?' frac':'')+w+'" data-i="'+i+'" aria-pressed="'+(sel===i)+'" aria-label="'+fm(f)+'">'+fm(f)+'</button>';
+  }).join('');
+  $('#ops').innerHTML=OPS.map(o=>'<button class="op" data-o="'+o+'" aria-pressed="'+(op===o)+'" aria-label="'+o+'">'+o+'</button>').join('');
+  $('#streak').textContent=streak;$('#solved').textContent=solved;
+  $('#undo').disabled=!hist.length||done;
+  $('#reset').disabled=done||!hist.length;
+  $('#hint').disabled=done;$('#answer').disabled=done;
+  $('#next').textContent=done?'次の問題へ':'別の問題';
+  const lines=log.map(t=>'<li>'+t+'</li>').concat(ans?ans.map(t=>'<li class="ans">'+t+'</li>'):[]);
+  $('#log').innerHTML=lines.join('');
+  $('#logh').hidden=!lines.length;
+  $('#logh').textContent=ans?'こたえの一例':'これまでの計算';
+}
+
+function combine(i,j){
+  const r=ap(items[i],op,items[j]);
+  if(!r){msg('0では割れません。別の組み合わせを選んでください。','bad');sel=op=null;render();return}
+  hist.push({items:items.slice(),log:log.slice()});
+  log.push(fm(items[i])+' '+op+' '+fm(items[j])+' = '+fm(r));
+  const rest=items.filter((_,k)=>k!==i&&k!==j);
+  rest.splice(Math.min(i,j),0,r);
+  items=rest;sel=op=null;ans=null;
+  if(items.length===1){
+    if(eq(items[0],F(T))){
+      done=true;
+      const t=fmtTime(Date.now()-t0);
+      if(!cheat){solved++;streak++;msg('正解です。'+t+'でできました。','ok')}
+      else msg('できました。答えを見たので、連続正解には数えません。','ok');
+    }else msg('答えは'+fm(items[0])+'でした。「ひとつ戻す」で別の組み合わせを試しましょう。','bad');
+  }else msg(items.length+'つの数が残っています。');
+  render();
+}
+
+$('#tiles').addEventListener('click',e=>{
+  const b=e.target.closest('.tile');if(!b||done||items.length===1)return;
+  const i=+b.dataset.i;
+  if(sel===null)sel=i;
+  else if(sel===i)sel=null;
+  else if(op===null)sel=i;
+  else{combine(sel,i);return}
+  render();
+});
+$('#ops').addEventListener('click',e=>{
+  const b=e.target.closest('.op');if(!b||done)return;
+  if(sel===null){msg('先に数字を1つ選んでください。','bad');return}
+  op=op===b.dataset.o?null:b.dataset.o;render();
+});
+$('#undo').onclick=()=>{
+  if(!hist.length||done)return;
+  const h=hist.pop();items=h.items;log=h.log;sel=op=null;ans=null;msg('ひとつ戻しました。');render();
+};
+$('#reset').onclick=()=>{items=start.slice();sel=op=null;hist=[];log=[];ans=null;msg('最初に戻しました。');render()};
+$('#hint').onclick=()=>{
+  if(items.length===1){msg('この状態では作れません。ひとつ戻してみましょう。','bad');return}
+  const s=solve(items,F(T));
+  if(!s)msg('この状態からは'+T+'が作れません。ひとつ戻してみましょう。','bad');
+  else msg('ヒント: '+fm(s[0].a)+' と '+fm(s[0].b)+' を組み合わせると道が開けます。');
+};
+$('#answer').onclick=()=>{
+  const s=solve(items,F(T));
+  if(!s){msg('この状態からは'+T+'が作れません。ひとつ戻してみましょう。','bad');return}
+  ans=s.map(x=>fm(x.a)+' '+x.o+' '+fm(x.b)+' = '+fm(x.r));
+  if(!cheat){cheat=true;streak=0}
+  msg('答えの一例を下に出しました。');render();
+};
+$('#next').onclick=()=>{if(!done&&!cheat&&hist.length)streak=0;newGame()};
+document.querySelectorAll('.seg button').forEach(b=>b.onclick=()=>{
+  T=+b.dataset.t;
+  document.querySelectorAll('.seg button').forEach(x=>x.setAttribute('aria-pressed',x===b));
+  streak=0;
+  if($('#game').hidden)$('#title').textContent='メイク'+T;else newGame();
+});
+setInterval(()=>{if(!done)$('#time').textContent=fmtTime(Date.now()-t0)},500);
+$('#start').onclick=()=>{$('#intro').hidden=true;$('#game').hidden=false;newGame()};
+</script>
+<script id="portal-menu-script">
+(function(){
+  "use strict";
+  var menu = document.getElementById("portalMenu");
+  var bigBtn = document.getElementById("portalBigBtn");
+  var fsBtn = document.getElementById("portalFsBtn");
+  var note = document.getElementById("portalMenuNote");
+  if(!menu) return;
+  function setBig(on){
+    document.documentElement.classList.toggle("portal-big", on);
+    if(bigBtn){
+      bigBtn.setAttribute("aria-pressed", on ? "true" : "false");
+      bigBtn.firstChild.textContent = on ? "画面サイズを戻す " : "ゲーム画面を大きく ";
+    }
+  }
+  if(bigBtn) bigBtn.addEventListener("click", function(){
+    setBig(!document.documentElement.classList.contains("portal-big"));
+    menu.removeAttribute("open");
+  });
+  var fsViaMenu = false;
+  if(fsBtn) fsBtn.addEventListener("click", function(){
+    menu.removeAttribute("open");
+    if(document.fullscreenElement){
+      if(document.exitFullscreen) document.exitFullscreen();
+      return;
+    }
+    var el = document.documentElement;
+    var req = el.requestFullscreen || el.webkitRequestFullscreen;
+    if(!req){
+      if(note) note.textContent = "この端末・ブラウザでは全画面表示が使えません。「ゲーム画面を大きく」を使ってね。";
+      menu.setAttribute("open", "");
+      return;
+    }
+    fsViaMenu = true;
+    setBig(true);
+    try{
+      var p = req.call(el);
+      if(p && p.catch) p.catch(function(){ fsViaMenu = false; });
+    }catch(e){ fsViaMenu = false; }
+  });
+  document.addEventListener("fullscreenchange", function(){
+    if(!document.fullscreenElement && fsViaMenu){ fsViaMenu = false; setBig(false); }
+  });
+  document.addEventListener("click", function(e){
+    if(menu.hasAttribute("open") && !menu.contains(e.target)) menu.removeAttribute("open");
+  });
+  document.addEventListener("keydown", function(e){
+    if(e.key === "Escape") menu.removeAttribute("open");
+  });
+})();
+</script>
+</body>
+</html>

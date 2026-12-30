@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<meta name="description" content="ブラウザだけで遊べるオンライン対戦ゲーム集。五目並べ、花札こいこい、パーティーゲーム、オンラインお絵描き、かたむけレース、育成バトル。">
+<meta name="description" content="ブラウザだけで遊べるオンライン対戦ゲーム集。五目並べ、花札こいこい、パーティーゲーム、オンラインお絵描き、かたむけレース、育成バトル、メイク10、マインメイズ。">
 <title>オンライン対戦ゲーム｜ブラウザだけで、すぐ対戦</title>
 <style>
   :root{
@@ -77,6 +77,7 @@
   .m1{background:linear-gradient(140deg,#3a4a44,#16241f)} .m2{background:linear-gradient(140deg,#e45a7a,#a81f42)}
   .m3{background:linear-gradient(140deg,#ff9a3d,#e4572e)} .m4{background:linear-gradient(140deg,#4a7de4,#274bb0)}
   .m5{background:linear-gradient(140deg,#2fb8a6,#12705f)} .m6{background:linear-gradient(140deg,#9a5ae4,#5c2bb0)}
+  .m7{background:linear-gradient(140deg,#e4a72e,#a8740d)} .m8{background:linear-gradient(140deg,#a97c3f,#5f3f1c)}
   .phone{position:absolute;right:-6px;bottom:-34px;width:148px;background:#101b17;border:3px solid #2b3d35;
     border-radius:30px;padding:14px 12px 18px;box-shadow:var(--shadow);transform:rotate(5deg);text-align:center}
   .phone .notch{width:52px;height:6px;border-radius:99px;background:#2b3d35;margin:0 auto 12px}
@@ -123,6 +124,7 @@
   .a1{background:linear-gradient(140deg,#3a4a44,#101d18)} .a2{background:linear-gradient(140deg,#e45a7a,#9c1b3e)}
   .a3{background:linear-gradient(140deg,#ff9a3d,#dd4c22)} .a4{background:linear-gradient(140deg,#4a7de4,#223f96)}
   .a5{background:linear-gradient(140deg,#2fb8a6,#0e6355)} .a6{background:linear-gradient(140deg,#9a5ae4,#51239e)}
+  .a7{background:linear-gradient(140deg,#e4a72e,#9c6a0a)} .a8{background:linear-gradient(140deg,#a97c3f,#54381a)}
   .card-tag{position:absolute;top:12px;left:12px;z-index:2;font-size:11.5px;font-weight:900;letter-spacing:.05em;
     background:rgba(0,0,0,.34);color:#fff;border-radius:999px;padding:4px 11px;backdrop-filter:blur(4px)}
   .card-body{padding:19px 20px 20px;display:flex;flex-direction:column;gap:7px;flex:1}
@@ -204,14 +206,14 @@
     <span class="badge"><i aria-hidden="true"></i>インストール不要・ブラウザだけで対戦</span>
     <h1>リンクを送れば、<br><span class="grad">その場で対戦</span>が<br>始まる。</h1>
     <p class="lead">部屋を作って参加リンクやQRコードを送るだけ。友達はURLを開くだけで参加できます。
-      五目並べや花札の王道対戦から、スマホを傾けて操るレース、30秒育成バトルまで全6ゲーム。</p>
+      五目並べや花札の王道対戦から、スマホを傾けて操るレース、30秒育成バトル、数字パズルや迷路掘りまで全8ゲーム。</p>
     <div class="hero-cta">
       <a class="btn" href="#games">ゲームを選んで対戦する
         <svg width="17" height="17" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></a>
       <a class="btn ghost" href="#how">遊び方を見る</a>
     </div>
     <div class="hero-stats">
-      <div class="stat"><b>6ゲーム</b><span>王道から体感系まで</span></div>
+      <div class="stat"><b>8ゲーム</b><span>王道対戦から1人パズルまで</span></div>
       <div class="stat"><b>QRで参加</b><span>スマホがコントローラーに</span></div>
       <div class="stat"><b>登録なし</b><span>開いてすぐ遊べる</span></div>
     </div>
@@ -227,6 +229,8 @@
         <div class="mini m4"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 19.5 9.5 9 20H4v-5L14.5 4.5Z"/><path d="m12.5 6.5 5 5"/></svg>お絵描き</div>
         <div class="mini m5"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><rect x="7" y="2.8" width="10" height="18.4" rx="2.6"/><path d="M10.8 18.4h2.4"/><path d="m12 6.2 1 2.1 2.3.3-1.7 1.6.4 2.3-2-1.1-2 1.1.4-2.3-1.7-1.6 2.3-.3 1-2.1Z" fill="#fff" stroke="none"/></svg>かたむけ</div>
         <div class="mini m6"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M6.5 6.5v11M17.5 6.5v11M3.5 9v6M20.5 9v6M6.5 12h11"/></svg>育成バトル</div>
+        <div class="mini m7"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round"><path d="M5 6.5 9.5 11M9.5 6.5 5 11M14.5 5.5v6M11.8 8.5h5.4M5.5 17.5h4M13 15.8v3.4M11.6 17.5h2.8"/></svg>メイク10</div>
+        <div class="mini m8"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 4.5 19.5 9.5 12 17l-5-5 7.5-7.5Z"/><path d="m7 12-3.5 3.5a2.1 2.1 0 1 0 3 3L10 15"/></svg>マインメイズ</div>
       </div>
     </div>
     <div class="phone">
@@ -325,6 +329,30 @@
           <p>全5競技から3つを抽選。育成タイムのタイミングゲームで能力を育て、瓦割り・長距離走・障害物競走・幅跳び・ハンマー投げで対戦。1人でCPU対戦も。</p>
           <div class="meta"><span>みんなで</span><span>スマホ操作</span><span>CPU対戦</span></div>
           <div class="play">育成をはじめる<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
+        </div>
+      </a>
+
+      <a class="card reveal" href="make10.html" data-tags="solo">
+        <div class="card-art a7"><span class="card-tag">数字パズル・ひらめき</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M5 6.5 9.5 11M9.5 6.5 5 11M14.5 5.5v6M11.8 8.5h5.4M5.5 17.5h4M13 15.8v3.4M11.6 17.5h2.8"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>メイク10</h3>
+          <p>4つの数を足す・引く・掛ける・割るで目標の数をつくるパズル。目標は10と24から選べて、ヒントや答え表示もあります。</p>
+          <div class="meta"><span>1人で</span><span>計算パズル</span><span>じっくり</span></div>
+          <div class="play">10をつくりにいく<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
+        </div>
+      </a>
+
+      <a class="card reveal" href="minemaze.html" data-tags="solo phone">
+        <div class="card-art a8"><span class="card-tag">迷路・掘って進む</span>
+          <svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 4.5 19.5 9.5 12 17l-5-5 7.5-7.5Z"/><path d="m7 12-3.5 3.5a2.1 2.1 0 1 0 3 3L10 15"/></svg>
+        </div>
+        <div class="card-body">
+          <h3>マインメイズ</h3>
+          <p>壁を掘りながら左下から右上のゴールへ。爆弾を避けてフラッグを立て、スキャンで周りを調べる迷路×マインスイーパー。難易度は4段階。</p>
+          <div class="meta"><span>1人で</span><span>迷路</span><span>スマホ操作</span></div>
+          <div class="play">掘ってゴールを目指す<span class="arrow"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round"><path d="M4 12h15M13 5l7 7-7 7"/></svg></span></div>
         </div>
       </a>
     </div>
